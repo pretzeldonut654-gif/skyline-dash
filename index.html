@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Skyline Dash — Deluxe | Dodge the city, chase the coins</title>
+  <meta name="description" content="Skyline Dash — Deluxe is a fast, feel-good arcade flyer. Dodge the skyline, chain coin combos, unlock 8 pilots, 8 gorgeous skies and powerful upgrades. Plays free in your browser, on phone or desktop.">
+  <meta name="theme-color" content="#141a33">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Skyline Dash — Deluxe">
+  <meta property="og:description" content="Dodge the skyline. Chase the coins. Unlock pilots, skies and upgrades in this free arcade flyer.">
+  <meta property="og:image" content="og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Skyline Dash — Deluxe">
+  <meta name="twitter:description" content="Dodge the skyline. Chase the coins. Free to play in your browser.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ═══════════════ SVG ICON SPRITE ═══════════════ -->
+<svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6a1 1 0 0 0 1.52.85l11-6.8a1 1 0 0 0 0-1.7l-11-6.8A1 1 0 0 0 8 5.2Z" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4.5" width="4.4" height="15" rx="1.6" fill="currentColor"/><rect x="13.6" y="4.5" width="4.4" height="15" rx="1.6" fill="currentColor"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><path d="M9.2 9a2.9 2.9 0 1 1 4.4 2.5c-1 .6-1.6 1.2-1.6 2.4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17.6" r="1.45" fill="currentColor"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5v5h3.2l4.3 3.7V5.8L7.2 9.5H4Z" fill="currentColor"/><path d="M15 9a4.4 4.4 0 0 1 0 6M17.6 6.4a8 8 0 0 1 0 11.2" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5v5h3.2l4.3 3.7V5.8L7.2 9.5H4Z" fill="currentColor"/><path d="m15.5 9.5 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.6" fill="none" stroke="currentColor" stroke-width="2.1"/><circle cx="6" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="2.1"/><circle cx="18" cy="18.5" r="2.6" fill="none" stroke="currentColor" stroke-width="2.1"/><path d="m8.3 10.8 7.4-4M8.3 13.2l7.4 4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></symbol>
+    <symbol id="i-shop" viewBox="0 0 24 24"><path d="M5 8.2h14l1.1 11.1a1.5 1.5 0 0 1-1.5 1.7H5.4a1.5 1.5 0 0 1-1.5-1.7L5 8.2Z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M8.6 10.5V7a3.4 3.4 0 0 1 6.8 0v3.5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><rect x="4" y="9.6" width="16" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2.1"/><path d="M3.2 9.6h17.6M12 9.6V21" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><path d="M12 9.4C10.4 5.4 6 4.6 5.4 7.1c-.5 2.2 3.7 2.3 6.6 2.3Zm0 0c1.6-4 6-4.8 6.6-2.3.5 2.2-3.7 2.3-6.6 2.3Z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/></symbol>
+    <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#ffc93c"/><circle cx="12" cy="12" r="7.6" fill="#ffdf6b" stroke="#d98a00" stroke-width="1.4"/><path d="m12 6.8 1.55 3.2 3.5.5-2.55 2.45.6 3.5L12 14.8l-3.1 1.65.6-3.5L6.95 10.5l3.5-.5L12 6.8Z" fill="#e08900"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 4h10v4.3a5 5 0 0 1-3.4 4.75V16h2.9a1 1 0 1 1 0 2H7.5a1 1 0 1 1 0-2h2.9v-2.95A5 5 0 0 1 7 8.3V4Z" fill="currentColor"/><path d="M7 5.8H3.9c.1 2.8 1.3 4.5 3.5 5M17 5.8h3.1c-.1 2.8-1.3 4.5-3.5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5.5 6.5 6.5L9 18.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.8 4.6 5.6v6.1c0 4.4 3 7.6 7.4 9.5 4.4-1.9 7.4-5.1 7.4-9.5V5.6L12 2.8Z" fill="currentColor"/><path d="m8.6 11.8 2.4 2.4 4.4-4.5" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-magnet" viewBox="0 0 24 24"><path d="M5 4.5v7.2a7 7 0 0 0 14 0V4.5h-4.2v7.2a2.8 2.8 0 0 1-5.6 0V4.5H5Z" fill="currentColor"/><path d="M5 8h4.2M14.8 8H19" fill="none" stroke="#fff" stroke-width="2.2"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.2 2.5 4.8 13.4h5.4l-1.3 8.1 8.3-11h-5.3l1.3-8Z" fill="currentColor"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9 2.9-6Z" fill="currentColor"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.6 4.5 4.5L19.2 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3.5 11.2 8.5-7 8.5 7v8.3a1.5 1.5 0 0 1-1.5 1.5h-4.2v-6h-5.6v6H5a1.5 1.5 0 0 1-1.5-1.5v-8.3Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-retry" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.3-5.4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M19.8 3.8v4.9h-4.9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-plane" viewBox="0 0 24 24"><path d="M21.5 12c0 .8-.7 1.3-1.5 1.3h-5.2l-3.5 6.2H9.1l1.6-6.2H6.6L5 15.4H3.5L4.3 12 3.5 8.6H5l1.6 2.1h4.1L9.1 4.5h2.2l3.5 6.2H20c.8 0 1.5.5 1.5 1.3Z" fill="currentColor"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="2.1"/><path d="M12 7.4V12l3.1 2" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2.5c.7 5.3 3.7 8.3 9 9-5.3.7-8.3 3.7-9 9-.7-5.3-3.7-8.3-9-9 5.3-.7 8.3-3.7 9-9Z" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<div id="app">
+  <!-- ═══════════════ GAME CANVAS ═══════════════ -->
+  <canvas id="game" aria-label="Skyline Dash playfield"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <!-- ═══════════════ MARKET CRASH BANNER ═══════════════ -->
+  <div id="crashBanner" class="crash-banner" aria-hidden="true">
+    <div class="crash-track">
+      <span>MARKET CRASH <b>▼ −99.9%</b></span><i>◆</i>
+      <span>SKYLINE INDEX PLUMMETS</span><i>◆</i>
+      <span>SELL! SELL! SELL!</span><i>◆</i>
+      <span>MARKET CRASH <b>▼ −99.9%</b></span><i>◆</i>
+      <span>SKYLINE INDEX PLUMMETS</span><i>◆</i>
+      <span>SELL! SELL! SELL!</span><i>◆</i>
+    </div>
+  </div>
+
+  <!-- ═══════════════ IN-GAME HUD ═══════════════ -->
+  <div id="hud" class="hud is-hidden" aria-hidden="true">
+    <div class="hud-top">
+      <button id="hudPause" class="icon-btn hud-btn" aria-label="Pause game">
+        <svg class="ico"><use href="#i-pause"></use></svg>
+      </button>
+      <div class="hud-score">
+        <span class="hud-label">SCORE</span>
+        <strong id="hudScore">0</strong>
+      </div>
+      <div class="coin-pill hud-coins" id="hudCoinPill">
+        <svg class="ico coin-svg"><use href="#i-coin"></use></svg>
+        <span id="hudCoins">0</span>
+      </div>
+    </div>
+    <div class="hud-status" id="hudStatus">
+      <div class="chip chip-shield is-off" id="chipShield"><svg class="ico"><use href="#i-shield"></use></svg><span id="shieldText">SHIELD ×1</span></div>
+      <div class="chip chip-revive is-off" id="chipRevive"><svg class="ico"><use href="#i-retry"></use></svg><span id="reviveText">REVIVE ×1</span></div>
+      <div class="chip chip-combo is-off" id="chipCombo"><svg class="ico"><use href="#i-bolt"></use></svg><span id="comboText">COMBO ×2</span></div>
+      <div class="chip chip-timer chip-fever is-off" id="chipFever"><svg class="ico"><use href="#i-bolt"></use></svg><span id="feverText">FEVER</span><i class="timer-bar"><b id="feverBar"></b></i></div>
+      <div class="chip chip-timer is-off" id="chipDouble"><svg class="ico"><use href="#i-spark"></use></svg><span>×2 COINS</span><i class="timer-bar"><b id="doubleBar"></b></i></div>
+      <div class="chip chip-timer is-off" id="chipMagnet"><svg class="ico"><use href="#i-magnet"></use></svg><span>MAGNET</span><i class="timer-bar"><b id="magnetBar"></b></i></div>
+    </div>
+    <div id="readyHint" class="ready-hint">
+      <span class="tap-ring"><svg class="ico"><use href="#i-plane"></use></svg></span>
+      <strong>TAP or press SPACE to take off</strong>
+      <small>Dodge the towers · grab the coins</small>
+    </div>
+  </div>
+
+  <!-- ═══════════════ HOME SCREEN ═══════════════ -->
+  <main id="home" class="home">
+    <header class="home-top">
+      <div class="brand-mini">
+        <span class="brand-mark"><svg class="ico"><use href="#i-plane"></use></svg></span>
+        <span class="brand-word">SKYLINE <b>DASH</b></span>
+      </div>
+      <div class="top-actions">
+        <button id="btnHelp" class="icon-btn dark-glass" aria-label="How to play"><svg class="ico"><use href="#i-help"></use></svg></button>
+        <button id="btnSound" class="icon-btn dark-glass" aria-label="Mute sound"><svg class="ico"><use href="#i-sound"></use></svg></button>
+        <button id="btnShare" class="icon-btn dark-glass" aria-label="Share game"><svg class="ico"><use href="#i-share"></use></svg></button>
+        <button id="coinPillHome" class="coin-pill dark-glass" aria-label="Your coins">
+          <svg class="ico coin-svg"><use href="#i-coin"></use></svg>
+          <span id="homeCoins">0</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow"><svg class="ico"><use href="#i-spark"></use></svg> DELUXE EDITION <svg class="ico"><use href="#i-spark"></use></svg></div>
+      <h1 class="logo" aria-label="Skyline Dash">SKYLINE <span>DASH</span></h1>
+      <p class="tagline">Dodge the skyline. Chase the coins.</p>
+
+      <div class="best-badge" id="bestBadge">
+        <span class="best-ico"><svg class="ico"><use href="#i-trophy"></use></svg></span>
+        <span class="best-copy"><small>PERSONAL BEST</small><b id="homeBest">0</b></span>
+      </div>
+
+      <div class="home-cta">
+        <button id="btnPlay" class="btn btn-primary btn-play">
+          <svg class="ico ico-play"><use href="#i-play"></use></svg>
+          <span>PLAY</span>
+          <kbd>SPACE</kbd>
+        </button>
+        <div class="cta-row">
+          <button id="btnShop" class="btn btn-glass">
+            <svg class="ico"><use href="#i-shop"></use></svg><span>Hangar</span><i class="dot is-hidden" id="shopDot"></i>
+          </button>
+          <button id="btnDaily" class="btn btn-glass">
+            <svg class="ico"><use href="#i-gift"></use></svg><span>Daily Gift</span><i class="dot" id="dailyDot"></i>
+          </button>
+        </div>
+      </div>
+
+      <button id="loadout" class="loadout" aria-label="Change pilot and sky">
+        <span class="loadout-avatar"><canvas id="loadoutAvatar" width="96" height="96"></canvas></span>
+        <span class="loadout-copy"><small>PILOT &amp; SKY</small><strong id="loadoutText">Rusty · Dawn City</strong></span>
+        <svg class="ico chev"><use href="#i-chevron"></use></svg>
+      </button>
+
+      <p class="home-hint"><kbd>SPACE</kbd> / tap to flap <i>•</i> <kbd>P</kbd> pause <i>•</i> <kbd>M</kbd> mute</p>
+      <div id="leaderboard" class="leaderboard" aria-label="Leaderboard"></div>
+      <div id="missions" class="missions" aria-label="Daily missions"></div>
+      <span class="game-tag">#SkylineDashDeluxe</span>
+    </section>
+    <footer class="home-foot">
+      <span>Free to play · No ads · Progress saved on this device</span>
+    </footer>
+  </main>
+
+  <!-- ═══════════════ GAME OVER MODAL ═══════════════ -->
+  <div id="gameoverModal" class="modal is-hidden" role="dialog" aria-modal="true" aria-labelledby="goTitle">
+    <div class="sheet go-sheet">
+      <div class="go-head">
+        <div class="go-kicker" id="goKicker">FLIGHT REPORT</div>
+        <h2 id="goTitle">Skyline Crash!</h2>
+        <p id="goSub">The market took a dive. Shake it off, pilot.</p>
+      </div>
+      <div class="go-scores">
+        <div class="go-score-box">
+          <small>SCORE</small>
+          <strong id="goScore">0</strong>
+          <span id="goScoreSub">towers cleared</span>
+        </div>
+        <div class="go-score-box go-best-box">
+          <small>PERSONAL BEST</small>
+          <strong id="goBest">0</strong>
+          <span id="goBestSub">keep climbing</span>
+          <em id="goNewBest" class="new-best is-hidden">★ NEW BEST ★</em>
+        </div>
+      </div>
+      <div class="go-wallet">
+        <div class="wallet-head">
+          <span><svg class="ico"><use href="#i-coin"></use></svg> COINS EARNED</span>
+          <strong id="goCoinsTotal">+0</strong>
+        </div>
+        <div class="wallet-rows">
+          <div><span>Towers cleared <i id="goBreakCount"></i></span><b id="goBreakBuild">+0</b></div>
+          <div><span>Coin pickups <i id="goPickCount"></i></span><b id="goBreakPick">+0</b></div>
+          <div><span>Close calls &amp; bonuses</span><b id="goBreakBonus">+0</b></div>
+        </div>
+        <div class="wallet-balance"><span>Balance after this flight</span><b><svg class="ico"><use href="#i-coin"></use></svg><span id="goBalance">0</span></b></div>
+      </div>
+      <div class="go-actions">
+        <button id="goRetry" class="btn btn-primary btn-wide"><svg class="ico"><use href="#i-retry"></use></svg><span>FLY AGAIN</span><kbd>SPACE</kbd></button>
+        <div class="go-row">
+          <button id="goShop" class="btn btn-dark"><svg class="ico"><use href="#i-shop"></use></svg><span>Hangar</span></button>
+          <button id="goShare" class="btn btn-dark"><svg class="ico"><use href="#i-share"></use></svg><span>Share</span></button>
+          <button id="goHome" class="btn btn-ghost"><svg class="ico"><use href="#i-home"></use></svg><span>Home</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ PAUSE MODAL ═══════════════ -->
+  <div id="pauseModal" class="modal is-hidden" role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
+    <div class="sheet pause-sheet">
+      <div class="sheet-top">
+        <span class="sheet-kicker">TAKING A BREATHER</span>
+        <button class="icon-btn sheet-close" data-close="pause" aria-label="Resume"><svg class="ico"><use href="#i-close"></use></svg></button>
+      </div>
+      <h2 id="pauseTitle" class="sheet-title">Paused</h2>
+      <p class="sheet-desc" id="pauseDesc">Your flight is frozen in time. The coins will wait.</p>
+      <div class="pause-mini">
+        <div><small>SCORE</small><b id="pauseScore">0</b></div>
+        <div><small>RUN COINS</small><b id="pauseCoins">0</b></div>
+        <div><small>SHIELDS</small><b id="pauseShields">0</b></div>
+      </div>
+      <div class="pause-actions">
+        <button id="pauseResume" class="btn btn-primary btn-wide"><svg class="ico"><use href="#i-play"></use></svg><span>RESUME</span><kbd>P</kbd></button>
+        <button id="pauseRestart" class="btn btn-dark btn-wide"><svg class="ico"><use href="#i-retry"></use></svg><span>Restart flight</span></button>
+        <div class="go-row">
+          <button id="pauseShop" class="btn btn-ghost"><svg class="ico"><use href="#i-shop"></use></svg><span>Hangar</span></button>
+          <button id="pauseHome" class="btn btn-ghost"><svg class="ico"><use href="#i-home"></use></svg><span>Quit to home</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ SHOP MODAL ═══════════════ -->
+  <div id="shopModal" class="modal is-hidden" role="dialog" aria-modal="true" aria-labelledby="shopTitle">
+    <div class="sheet shop-sheet">
+      <header class="shop-head">
+        <div class="shop-title-wrap">
+          <span class="shop-kicker">SPEND THOSE HARD-EARNED COINS</span>
+          <h2 id="shopTitle" class="sheet-title">The Hangar</h2>
+        </div>
+        <div class="shop-head-right">
+          <div class="coin-pill light-pill" aria-label="Coin balance">
+            <svg class="ico coin-svg"><use href="#i-coin"></use></svg>
+            <span id="shopCoins">0</span>
+          </div>
+          <button class="icon-btn sheet-close light-close" id="shopClose" aria-label="Close shop"><svg class="ico"><use href="#i-close"></use></svg></button>
+        </div>
+      </header>
+      <nav class="shop-tabs" role="tablist" aria-label="Shop categories">
+        <button class="shop-tab is-active" role="tab" data-tab="characters" aria-selected="true"><svg class="ico"><use href="#i-plane"></use></svg><span>Pilots</span><i class="tab-count" id="tabCountChars">1/8</i></button>
+        <button class="shop-tab" role="tab" data-tab="themes" aria-selected="false"><svg class="ico"><use href="#i-spark"></use></svg><span>Skies</span><i class="tab-count" id="tabCountThemes">1/8</i></button>
+        <button class="shop-tab" role="tab" data-tab="upgrades" aria-selected="false"><svg class="ico"><use href="#i-bolt"></use></svg><span>Upgrades</span><i class="tab-count" id="tabCountUpgrades">0/10</i></button>
+      </nav>
+      <div class="shop-body" id="shopBody">
+        <aside class="shop-stage" id="shopStage">
+          <div class="preview-frame">
+            <canvas id="shopCanvas" aria-label="Live preview of selected item"></canvas>
+            <span class="preview-tag"><i></i> LIVE PREVIEW</span>
+          </div>
+          <div id="shopDetail" class="shop-detail"></div>
+        </aside>
+        <div class="shop-list-wrap">
+          <div id="shopList" class="shop-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ DAILY GIFT MODAL ═══════════════ -->
+  <div id="dailyModal" class="modal is-hidden" role="dialog" aria-modal="true" aria-labelledby="dailyTitle">
+    <div class="sheet daily-sheet">
+      <div class="sheet-top">
+        <span class="sheet-kicker">A LITTLE SOMETHING EVERY DAY</span>
+        <button class="icon-btn sheet-close light-close" data-close="daily" aria-label="Close daily gift"><svg class="ico"><use href="#i-close"></use></svg></button>
+      </div>
+      <div id="dailyContent"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ HELP MODAL ═══════════════ -->
+  <div id="helpModal" class="modal is-hidden" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="sheet help-sheet">
+      <div class="sheet-top">
+        <span class="sheet-kicker">PILOT HANDBOOK</span>
+        <button class="icon-btn sheet-close light-close" data-close="help" aria-label="Close how to play"><svg class="ico"><use href="#i-close"></use></svg></button>
+      </div>
+      <h2 id="helpTitle" class="sheet-title">How to Fly</h2>
+      <div class="help-grid">
+        <div class="help-card">
+          <span class="help-ico blue"><svg class="ico"><use href="#i-plane"></use></svg></span>
+          <h3>Tap to flap</h3>
+          <p>Tap, click, or press <kbd>SPACE</kbd> to lift the nose. Thread the gap between towers. Touching a tower or the street ends the flight — unless you have a shield.</p>
+        </div>
+        <div class="help-card">
+          <span class="help-ico gold"><svg class="ico"><use href="#i-coin"></use></svg></span>
+          <h3>Chain coin combos</h3>
+          <p>Grab coins quickly to build a combo: every 4 in a row raises your multiplier, up to <b>×5</b>. Tower clears, close calls and milestones all add coins too.</p>
+        </div>
+        <div class="help-card">
+          <span class="help-ico coral"><svg class="ico"><use href="#i-magnet"></use></svg></span>
+          <h3>Use power-ups</h3>
+          <p><b>Shield</b> absorbs one crash. <b>Magnet</b> pulls in nearby coins for 7 seconds. <b>×2</b> doubles pickup value for 8 seconds. They float between towers — fly through them.</p>
+        </div>
+        <div class="help-card">
+          <span class="help-ico purple"><svg class="ico"><use href="#i-shop"></use></svg></span>
+          <h3>Upgrade in the Hangar</h3>
+          <p>Spend coins on new pilots with unique abilities, eight hand-painted skies, and permanent upgrades like shields, magnet reach, Lucky Mint and Second Wind.</p>
+        </div>
+      </div>
+      <div class="help-extras">
+        <div class="help-keys">
+          <span><kbd>SPACE</kbd> / <kbd>↑</kbd> / click — flap</span>
+          <span><kbd>P</kbd> / <kbd>ESC</kbd> — pause</span>
+          <span><kbd>M</kbd> — mute</span>
+          <span><kbd>ENTER</kbd> — play / retry</span>
+        </div>
+        <div class="pilot-stats" id="pilotStats"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ TOASTS ═══════════════ -->
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gun@0.2020.1240/gun.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
