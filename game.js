@@ -253,6 +253,13 @@ const CHARS = [
     gravity: 0.97, flap: 1.0, hitbox: 0.92, magnet: 0, coinMult: 1.1, startShield: 0, revives: 1,
     bars: [3, 4, 5, 5],
   },
+  {
+    id: 'nova', name: 'Nova', title: 'The Cosmic Comet', rarity: 'legendary', price: 3000,
+    desc: 'A star-born comet that burns brighter the longer it flies. The skyline has never seen anything like it.',
+    ability: 'Supernova', abilityDesc: 'Every 15 towers triggers FEVER instant­ly — plus +30 magnet reach and +10% coin value.',
+    gravity: 0.98, flap: 1.05, hitbox: 0.9, magnet: 30, coinMult: 1.1, startShield: 0, revives: 0, novaBonus: true,
+    bars: [4, 4, 4, 4],
+  },
 ];
 const CHAR_MAP = Object.fromEntries(CHARS.map((c) => [c.id, c]));
 
@@ -1889,6 +1896,41 @@ function drawPlane(c, id, x, y, angle, t, opts) {
     c.fillStyle = '#8fd6ff'; c.beginPath(); c.arc(9.2, -17.6, 3.1, 0, TAU); c.fill(); c.beginPath(); c.arc(18.2, -17, 3.1, 0, TAU); c.fill();
     c.strokeStyle = '#8a5a24'; c.lineWidth = 1.6; c.beginPath(); c.arc(9.2, -17.6, 3.1, 0, TAU); c.stroke(); c.beginPath(); c.arc(18.2, -17, 3.1, 0, TAU); c.stroke();
     c.fillStyle = 'rgba(255,255,255,.8)'; c.beginPath(); c.arc(8.4, -18.4, 0.9, 0, TAU); c.fill(); c.beginPath(); c.arc(17.4, -17.8, 0.9, 0, TAU); c.fill();
+  } else if (id === 'nova') {
+    /* ── Nova: cosmic comet ── */
+    const fl = 0.7 + 0.3 * Math.sin(t * 17);
+    let g = c.createLinearGradient(-34, 0, 10, 0);
+    g.addColorStop(0, 'rgba(255,140,60,0)'); g.addColorStop(0.45, 'rgba(255,90,140,.85)'); g.addColorStop(1, '#ffd23f');
+    c.fillStyle = g;
+    c.beginPath(); c.moveTo(-36, -3 * fl); c.quadraticCurveTo(-18, 0, -30, 3 * fl); c.quadraticCurveTo(-14, 1, -8, 0); c.closePath(); c.fill();
+    // swept fins
+    c.fillStyle = '#7c3ae0';
+    c.beginPath(); c.moveTo(-16, -4); c.lineTo(-30, -18); c.lineTo(-20, -20); c.lineTo(-8, -8); c.closePath(); c.fill();
+    c.fillStyle = '#ff5fa2';
+    c.beginPath(); c.moveTo(-14, 3); c.lineTo(-24, 16); c.lineTo(-15, 17); c.lineTo(-6, 7); c.closePath(); c.fill();
+    // comet body
+    g = c.createLinearGradient(0, -10, 0, 11);
+    g.addColorStop(0, '#e9b8ff'); g.addColorStop(0.45, '#a55eff'); g.addColorStop(1, '#5b21b6');
+    c.fillStyle = g;
+    c.beginPath();
+    c.moveTo(-24, -1); c.quadraticCurveTo(-14, -8, 2, -8); c.quadraticCurveTo(22, -7, 34, -1);
+    c.quadraticCurveTo(24, 8, 2, 9); c.quadraticCurveTo(-16, 9, -24, 2); c.closePath(); c.fill();
+    c.lineWidth = 2; c.strokeStyle = 'rgba(255,255,255,.65)';
+    c.beginPath(); c.moveTo(-18, -4); c.quadraticCurveTo(0, -7, 20, -3); c.stroke();
+    // glowing core stripe
+    c.fillStyle = '#ffe27a'; c.beginPath(); c.moveTo(-10, 5); c.lineTo(16, 3); c.lineTo(20, 5); c.lineTo(-6, 7.5); c.closePath(); c.fill();
+    // star canopy
+    g = c.createRadialGradient(9, -8, 1, 12, -5, 11);
+    g.addColorStop(0, '#ffffff'); g.addColorStop(0.5, '#9be8ff'); g.addColorStop(1, '#1668c9');
+    c.fillStyle = g;
+    c.beginPath(); c.moveTo(2, -6); c.quadraticCurveTo(10, -11, 19, -5); c.quadraticCurveTo(13, -1, 3, -2); c.closePath(); c.fill();
+    c.fillStyle = '#fff';
+    starPath(c, 11, -5.5, 4, 3.4, 1.3); c.fill();
+    // sparkles
+    c.fillStyle = '#ffe27a';
+    for (let i = 0; i < 3; i++) { const sx = -14 + i * 13, sy = 8 - (i % 2) * 9 + Math.sin(t * 6 + i * 2) * 1.5; starPath(c, sx, sy, 4, 3, 1.2); c.fill(); }
+    // nose glow
+    c.fillStyle = '#fff3b0'; c.beginPath(); c.arc(32, -1, 3.2, 0, TAU); c.fill();
   } else {
     /* ── Rusty: classic red prop plane (default) ── */
     // tail fin
@@ -2429,6 +2471,7 @@ function gainFever(f) {
     run.feverT = 6; run.invulnT = Math.max(run.invulnT, 6);
     G.flash = 0.5; G.flashColor = '255,190,60';
     addPopup(G.plane.x + 10, G.plane.y - 52, 'FEVER TIME!', '#ffb347', 34, 1.25);
+    missionAdd('fever', 1);
     spawnRing(G.plane.x, G.plane.y, '#ffb347', 120, 0.6, 8);
     spawnBurst(G.plane.x, G.plane.y, 30, ['#ffb347', '#ff3d77', '#ffe27a', '#ffffff'], 120, 420, { gravity: 80, life: [0.4, 0.9], size: [2, 6] });
     Sound.milestone();
@@ -2491,6 +2534,7 @@ function pickupCoin(coin) {
 
 function pickupPowerup(p) {
   p.taken = true;
+  missionAdd('power', 1);
   const run = G.run;
   const meta = POWER_META[p.type];
   spawnRing(p.x, p.y, meta.color, 74, 0.55, 6);
@@ -2856,6 +2900,8 @@ function onTowerPassed(b) {
   G.score += 1;
   run.towers += 1;
   missionAdd('towers', 1);
+  missionAdd('score', G.score);
+  if (ch.novaBonus && G.score % 15 === 0) { addPopup(pl.x + 20, pl.y - 64, 'SUPERNOVA!', '#e9b8ff', 26, 1.15); gainFever(100); }
   dom.hudScore.textContent = String(G.score);
   toastScorePop();
   const cx = Math.max(pl.x + 34, b.x + b.w / 2);
@@ -3918,8 +3964,8 @@ function renderLeaderboard() {
 /* ───────────────────────── Daily missions ───────────────────────── */
 const MISSION_SETS = [
   [{ type: 'towers', label: 'Clear 25 towers', goal: 25, reward: 75 }, { type: 'coins', label: 'Grab 40 coins', goal: 40, reward: 100 }, { type: 'close', label: '3 close calls', goal: 3, reward: 125 }],
-  [{ type: 'towers', label: 'Clear 40 towers', goal: 40, reward: 100 }, { type: 'coins', label: 'Grab 75 coins', goal: 75, reward: 150 }, { type: 'close', label: '5 close calls', goal: 5, reward: 175 }],
-  [{ type: 'towers', label: 'Clear 15 towers', goal: 15, reward: 50 }, { type: 'coins', label: 'Grab 25 coins', goal: 25, reward: 75 }, { type: 'bonus', label: 'Catch the golden plane', goal: 1, reward: 200 }],
+  [{ type: 'fever', label: 'Trigger FEVER once', goal: 1, reward: 150 }, { type: 'power', label: 'Grab 3 power-ups', goal: 3, reward: 125 }, { type: 'coins', label: 'Grab 50 coins', goal: 50, reward: 100 }],
+  [{ type: 'score', label: 'Score 30 in one flight', goal: 30, reward: 150 }, { type: 'bonus', label: 'Catch the golden plane', goal: 1, reward: 200 }, { type: 'close', label: '4 close calls', goal: 4, reward: 125 }],
 ];
 function makeMissions() {
   const today = localDateKey();
@@ -3929,7 +3975,7 @@ function makeMissions() {
 function missionAdd(type, n) {
   if (!save) return;
   if (!save.missions || save.missions.date !== localDateKey()) save.missions = makeMissions();
-  for (const it of save.missions.items) if (it.type === type && !it.claimed) it.prog = Math.min(it.goal, it.prog + (n || 1));
+  for (const it of save.missions.items) if (it.type === type && !it.claimed) it.prog = Math.min(it.goal, it.type === 'score' ? Math.max(it.prog, n || 0) : it.prog + (n || 1));
   if (dom.home && !dom.home.classList.contains('is-out')) renderMissions();
 }
 function renderMissions() {
